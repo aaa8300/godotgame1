@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://bqdkqtgfclja0"]
+
+[ext_resource type="Script" uid="uid://blm0poxveukga" path="res://scripts/audio_controller.gd" id="1_nf7h6"]
+[ext_resource type="AudioStream" uid="uid://bg2pfanpo45vd" path="res://audio/07. Underwater (Hurry Up!).mp3" id="2_my8s2"]
+[ext_resource type="AudioStream" uid="uid://duy2mjrcrd5hc" path="res://audio/smb_gameover.wav" id="3_2e0id"]
+[ext_resource type="AudioStream" uid="uid://bfgtwncf3hn75" path="res://audio/smb_bump.wav" id="4_lp5i4"]
+[ext_resource type="AudioStream" uid="uid://bcdioo3efhi3s" path="res://audio/smb_stomp.wav" id="5_acs82"]
+[ext_resource type="AudioStream" uid="uid://ck17hea7tysvb" path="res://audio/smb_mariodies.wav" id="6_isvu6"]
+[ext_resource type="AudioStream" uid="uid://d4fhj4wsr4ul0" path="res://audio/smb_stage_clear.wav" id="7_gvmlv"]
+
+[node name="AudioController" type="Node2D"]
+script = ExtResource("1_nf7h6")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_my8s2")
+parameters/looping = true
+
+[node name="TimeOut" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_2e0id")
+volume_db = 2.0
+
+[node name="LifeLost" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_lp5i4")
+volume_db = 2.0
+
+[node name="FishStomped" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_acs82")
+volume_db = 2.0
+
+[node name="PlayerDies" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_isvu6")
+volume_db = 2.0
+
+[node name="PlayerWins" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_gvmlv")
+volume_db = 2.0

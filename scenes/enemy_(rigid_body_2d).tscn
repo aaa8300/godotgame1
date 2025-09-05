@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://bryl2if33pqdt"]
+
+[ext_resource type="Script" uid="uid://baartxnugydp4" path="res://scripts/enemy_(rigid_body_2d).gd" id="1_6qchx"]
+[ext_resource type="Texture2D" uid="uid://vf043tm0v2mq" path="res://images/fish2.png" id="1_gugy5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuabr"]
+atlas = ExtResource("1_gugy5")
+region = Rect2(0, 0, 344, 348)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qt2rd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuabr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a140l"]
+size = Vector2(97, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1swu"]
+size = Vector2(112, 88.5)
+
+[node name="Enemy (RigidBody2D)" type="RigidBody2D"]
+script = ExtResource("1_6qchx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, 1)
+scale = Vector2(0.289244, 0.281609)
+sprite_frames = SubResource("SpriteFrames_qt2rd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 4)
+shape = SubResource("RectangleShape2D_a140l")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(2, 3.75)
+shape = SubResource("RectangleShape2D_w1swu")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
